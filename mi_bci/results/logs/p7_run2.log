@@ -1,0 +1,14 @@
+[csp_8-20/within_D] streams +9 in 3s, tuning 0s
+[csp_8-20/within_CD] streams +16 in 2s, tuning 0s
+/Users/amin/Desktop/decoder_eeg/mi_bci/.venv/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+[csp_8-20/pooled] streams +225 in 21s, tuning 4s
+[ts_8-20/within_D] streams +9 in 2s, tuning 0s
+[ts_8-20/within_CD] streams +16 in 3s, tuning 0s
+/Users/amin/Desktop/decoder_eeg/mi_bci/.venv/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+[ts_8-20/pooled] streams +225 in 24s, tuning 5s
+[csp_8-30/within_D] streams +9 in 1s, tuning 0s
+[csp_8-30/within_CD] streams +16 in 2s, tuning 0s
+[csp_8-30/pooled] streams +225 in 20s, tuning 5s
+done in 1.7 min -> /Users/amin/Desktop/decoder_eeg/mi_bci/reports/online_eval.md

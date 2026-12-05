@@ -1,0 +1,37 @@
+# Online decoder defaults (Subagent E). A-priori values; NOT tuned on any recording yet.
+# Phase 7 tunes the decision layer with inner LORO on dev recordings only.
+step_s: 0.25          # window-end step (grid-aligned: ends = win-1 + j*step samples)
+warmup_s: 5.0         # = preprocess.WARMUP_S; first window must start after this
+buffer_s: 6.0         # ring buffer length (>= win + step)
+grace_s: 2.0          # metrics: grace after rest cue (SPEC)
+contam_pad_s: 2.0     # metrics: dilation of quality-flagged ticks for clean/contaminated split
+
+quality:
+  flat_std_uv: 0.05     # filtered std below this in every band -> flat channel
+  rail_uv: 4000000.0       # |raw| near ADS1299 full scale (±4.5e6 µV at gain 1)
+  p2p_uv: 250.0         # filtered peak-to-peak above this in any band -> artifact
+  max_interp_frac: 0.15 # interpolated (repaired) fraction of the window
+  max_invalid_frac: 0.03 # same rule as offline epochs.make_windows (orchestrator decision, a priori)
+  max_bad_channels: 0   # flagged channels tolerated before the window is bad
+
+decision:
+  type: fsm             # threshold | ma | ema | vote | median | fsm | hmm | cusum
+  params:
+    alpha: 0.5          # EMA on p before the FSM (1.0 = none)
+    "on": 0.65
+    "off": 0.45
+    dwell_n: 3          # consecutive windows >= on before GRIP (0.75 s at 0.25 s step)
+    off_dwell_n: 2
+    min_on_s: 1.0
+    refractory_s: 1.5
+    bad_quality: uncertain   # uncertain | hold
+
+# Parameter sets for the alternative layers (select with --decision <name> in 20_replay.py)
+alternatives:
+  threshold: {type: threshold, params: {"on": 0.5}}
+  ma:        {type: ma, params: {n: 4, "on": 0.6, "off": 0.5}}
+  ema:       {type: ema, params: {alpha: 0.3, "on": 0.6, "off": 0.5}}
+  vote:      {type: vote, params: {n: 5, p_thr: 0.5, "on": 0.51}}
+  median:    {type: median, params: {n: 5, "on": 0.6, "off": 0.5}}
+  hmm:       {type: hmm, params: {p_stay_rest: 0.97, p_stay_mi: 0.95, prior: 0.5, "on": 0.8, "off": 0.5}}
+  cusum:     {type: cusum, params: {drift: 0.5, h: 4.0, drift_off: 0.5, h_off: 3.0, s_max: 8.0}}

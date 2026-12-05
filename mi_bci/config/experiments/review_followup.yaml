@@ -1,0 +1,19 @@
+title: Review follow-up (M2/M4/M5) — DEV only
+report: review_followup_auto
+experiments:
+  - id: R_csp_8-20_nobase
+    model: csp_slda
+    params: {n_components: 4}
+    prep: {band: [8, 20], reference: none, channels: [FC4, FC3, CP3, FCz, C4, Cz, C3]}
+    label: {use_baseline: false}
+    win_s: 2.0
+    step_s: 0.25
+    views: [within_CD, within_D, pooled, S1_to_S2, object_to_noobject]
+  - id: R_csp_erd_8-20_nobase
+    model: csp_erd_slda
+    params: {n_components: 2}
+    prep: {band: [8, 20], reference: none, channels: [FC4, FC3, CP3, FCz, C4, Cz, C3]}
+    label: {use_baseline: false}
+    win_s: 2.0
+    step_s: 0.25
+    views: [within_A, within_CD, within_D, pooled, S1_to_S2, object_to_noobject]

@@ -1,0 +1,146 @@
+{
+  "name": "csp_erd_8-20",
+  "created": "2026-11-29T00:35:44",
+  "candidate": {
+    "name": "csp_erd_8-20",
+    "model": "csp_erd_slda",
+    "params": {
+      "n_components": 2
+    },
+    "prep": {
+      "band": [
+        8,
+        20
+      ],
+      "order": 4,
+      "notch_hz": 60.0,
+      "highpass_hz": 0.5,
+      "causal": true,
+      "reference": "none",
+      "channels": [
+        "FC4",
+        "FC3",
+        "CP3",
+        "FCz",
+        "C4",
+        "Cz",
+        "C3"
+      ],
+      "bands": null
+    },
+    "label": {
+      "lag": 0.5,
+      "mi_skip": 1.0,
+      "rest_skip": 2.0,
+      "use_baseline": false
+    },
+    "win_s": 2.0,
+    "step_s": 0.25,
+    "key": "bb8db4d119"
+  },
+  "prep": {
+    "band": [
+      8,
+      20
+    ],
+    "order": 4,
+    "notch_hz": 60.0,
+    "highpass_hz": 0.5,
+    "causal": true,
+    "reference": "none",
+    "channels": [
+      "FC4",
+      "FC3",
+      "CP3",
+      "FCz",
+      "C4",
+      "Cz",
+      "C3"
+    ],
+    "bands": null
+  },
+  "win_s": 2.0,
+  "step_s": 0.25,
+  "trained_on": [
+    "long_4",
+    "s2_run01",
+    "s2_run02",
+    "s2_run03"
+  ],
+  "n_train_windows": 3061,
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "137b11e72ef0",
+  "decision": {
+    "type": "fsm",
+    "params": {
+      "alpha": 0.3934693402873666,
+      "on": 0.7,
+      "off": 0.4,
+      "dwell_n": 2,
+      "off_dwell_n": 2,
+      "min_on_s": 1.0,
+      "refractory_s": 0.0
+    }
+  },
+  "decision_selection": {
+    "cfg_id": "fsm:dwell_s=0.5,min_on_s=1.0,off=0.4,off_dwell_n=2,on=0.7,refractory_s=0.0,tau_s=0.5",
+    "grid_size": 101,
+    "target_fa_per_min": 1.0,
+    "adapt": "none",
+    "procedure": "LORO over training recordings",
+    "feasible": true,
+    "inner_hit": 0.675,
+    "inner_fa": 0.7728318789818238,
+    "inner_lat": 6.191999999999999,
+    "per_recording": [
+      {
+        "rec": "long_4",
+        "hit_rate": 0.7,
+        "n_hits": 7,
+        "n_episodes": 10,
+        "n_fa": 3,
+        "fa_per_min": 1.4574898785425103,
+        "latency_median_s": 6.5440000000000005
+      },
+      {
+        "rec": "s2_run01",
+        "hit_rate": 0.8,
+        "n_hits": 8,
+        "n_episodes": 10,
+        "n_fa": 0,
+        "fa_per_min": 0.0,
+        "latency_median_s": 4.9639999999999915
+      },
+      {
+        "rec": "s2_run02",
+        "hit_rate": 0.8,
+        "n_hits": 8,
+        "n_episodes": 10,
+        "n_fa": 3,
+        "fa_per_min": 1.206030150753769,
+        "latency_median_s": 5.839999999999998
+      },
+      {
+        "rec": "s2_run03",
+        "hit_rate": 0.4,
+        "n_hits": 4,
+        "n_episodes": 10,
+        "n_fa": 1,
+        "fa_per_min": 0.42780748663101603,
+        "latency_median_s": 7.312000000000005
+      }
+    ]
+  },
+  "quality": {
+    "flat_std_uv": 0.05,
+    "rail_uv": 4000000.0,
+    "p2p_uv": 250.0,
+    "max_interp_frac": 0.15,
+    "max_invalid_frac": 0.03,
+    "max_bad_channels": 0
+  },
+  "warning": "software output only; never drive stimulation hardware"
+}

@@ -1,0 +1,36 @@
+mi_bci/cache/
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# Kept local only: demo / live simulator and stimulation hardware
+mi_bci/demo.sh
+mi_bci/live.sh
+mi_bci/scripts/20_replay.py
+mi_bci/scripts/30_benchmark.py
+mi_bci/scripts/31_live.py
+mi_bci/bci/online/monitor/
+mi_bci/bci/online/stim_bridge.py
+mi_bci/bci/online/fake_server.py
+mi_bci/tests/test_stim_bridge.py
+mi_bci/reports/live_integration.md
+mi_bci/reports/benchmark.md
+mi_bci/results/live/
+stim.py
+neural_relay_esp32.ino
+neural_relay_esp32/
+
+# Kept local only: day-3 sessions
+mi_bci/models/s3_*
+mi_bci/cache/rec_s3_*
+mi_bci/results/session_tune_s3/
+mi_bci/results/kalman_adapt_s3/
+mi_bci/scripts/40_score_live.py
+mi_bci/scripts/41_session_tune.py
+mi_bci/scripts/42_kalman_adapt.py
+mi_bci/bci/online/adapt.py
+mi_bci/cache/

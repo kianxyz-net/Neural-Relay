@@ -1,0 +1,44 @@
+{
+  "prep": {
+    "band": [
+      8.0,
+      30.0
+    ],
+    "order": 4,
+    "notch_hz": 60.0,
+    "highpass_hz": 0.5,
+    "causal": true,
+    "reference": "none",
+    "channels": [
+      "FC4",
+      "FC3",
+      "CP3",
+      "FCz",
+      "C4",
+      "Cz",
+      "C5",
+      "C3"
+    ],
+    "bands": null
+  },
+  "win_s": 2.0,
+  "train_step_s": 0.5,
+  "trained_on": [
+    "trial_1",
+    "trial_2",
+    "trial_3",
+    "trial_4",
+    "trial_5",
+    "trial_6a",
+    "trial_6b",
+    "trial_8",
+    "trial_9",
+    "long_2",
+    "long_3",
+    "long_4",
+    "s2_run01",
+    "s2_run02"
+  ],
+  "n_train": 2842,
+  "model": "cov_oas+ts+lr (quick)"
+}

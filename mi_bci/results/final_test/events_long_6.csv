@@ -1,0 +1,12 @@
+event,trial,cue_s,rest_cue_s,outcome,grip_on_s,latency_s,grip_off_s
+imagery cue,1.0,20.5,28.5,HIT,29.77,9.27,33.24
+imagery cue,2.0,42.5,50.5,HIT,46.39,3.89,53.33
+imagery cue,3.0,65.5,73.5,HIT,66.97,1.47,77.14
+imagery cue,4.0,88.5,96.5,HIT,91.03,2.53,94.25
+imagery cue,5.0,112.5,120.5,MISS,,,
+imagery cue,6.0,133.5,141.5,MISS,,,
+imagery cue,7.0,153.5,161.5,HIT,156.75,3.25,163.69
+imagery cue,8.0,173.5,181.5,HIT,179.56,6.06,182.54
+imagery cue,9.0,193.5,201.5,MISS,,,
+imagery cue,10.0,216.5,224.5,HIT,219.74,3.24,235.36
+false activation,,,,FALSE,185.02,,190.72

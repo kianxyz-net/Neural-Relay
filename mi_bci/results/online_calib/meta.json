@@ -1,0 +1,23 @@
+{
+  "views": [
+    "within_D",
+    "within_CD"
+  ],
+  "score_from_s": 20.0,
+  "bases": {
+    "csp_erd_8-20": "csp_erd_8-20",
+    "ts_8-20": "ts_8-20"
+  },
+  "modes": [
+    "none",
+    "bias",
+    "align",
+    "align_bias"
+  ],
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "2e04462851cc",
+  "runtime_s": 38.02024602890015
+}

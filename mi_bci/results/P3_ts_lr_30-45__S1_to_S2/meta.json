@@ -1,0 +1,57 @@
+{
+  "exp_id": "P3_ts_lr_30-45__S1_to_S2",
+  "created": "2026-11-28 23:04:24",
+  "config": {
+    "id": "P3_ts_lr_30-45",
+    "win_s": 2.0,
+    "step_s": 0.25,
+    "tune_threshold": true,
+    "model": "ts_lr",
+    "params": {
+      "estimator": "scm",
+      "C": 0.01
+    },
+    "prep": {
+      "band": [
+        30,
+        45
+      ],
+      "reference": "none",
+      "channels": [
+        "FC4",
+        "FC3",
+        "CP3",
+        "FCz",
+        "C4",
+        "Cz",
+        "C3"
+      ]
+    },
+    "views": [
+      "within_A",
+      "within_BC",
+      "within_D",
+      "within_CD",
+      "pooled",
+      "S1_to_S2",
+      "S2_to_S1",
+      "object_to_noobject"
+    ],
+    "view": "S1_to_S2"
+  },
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "4fc9be103427",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pyriemann": "0.12",
+    "mne": "1.13.2"
+  },
+  "seed": 42,
+  "runtime_s": 6.535066843032837
+}

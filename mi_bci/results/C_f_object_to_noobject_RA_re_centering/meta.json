@@ -1,0 +1,47 @@
+{
+  "exp_id": "C_f_object_to_noobject_RA_re_centering",
+  "created": "2026-11-28 22:18:35",
+  "config": {
+    "model": "ts_lr_recenter",
+    "params": {
+      "estimator": "lwf"
+    },
+    "band": [
+      8.0,
+      30.0
+    ],
+    "win": 2.0,
+    "fb": true,
+    "channels": [
+      "FC4",
+      "FC3",
+      "CP3",
+      "FCz",
+      "C4",
+      "Cz",
+      "C5",
+      "C3"
+    ],
+    "ref": "none",
+    "exclude_calib": true,
+    "align": "riemann",
+    "view": "object_to_noobject",
+    "step": 0.25,
+    "calib_s": 10.0
+  },
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "c9711e483e47",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pyriemann": "0.12",
+    "mne": "1.13.2"
+  },
+  "seed": 42,
+  "runtime_s": 19.08872103691101
+}

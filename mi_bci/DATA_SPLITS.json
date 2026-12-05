@@ -1,0 +1,181 @@
+{
+  "blocks": {
+    "long_2": "B",
+    "long_3": "B",
+    "long_4": "C",
+    "long_6": "C",
+    "s2_run01": "D",
+    "s2_run02": "D",
+    "s2_run03": "D",
+    "s2_run04": "D",
+    "trial_1": "A",
+    "trial_10": "A",
+    "trial_2": "A",
+    "trial_3": "A",
+    "trial_4": "A",
+    "trial_5": "A",
+    "trial_6a": "A",
+    "trial_6b": "A",
+    "trial_8": "A",
+    "trial_9": "A"
+  },
+  "created": "2026-11-28",
+  "dev": [
+    "trial_1",
+    "trial_2",
+    "trial_3",
+    "trial_4",
+    "trial_5",
+    "trial_6a",
+    "trial_6b",
+    "trial_8",
+    "trial_9",
+    "long_2",
+    "long_3",
+    "long_4",
+    "s2_run01",
+    "s2_run02",
+    "s2_run03"
+  ],
+  "group_unit": "recording",
+  "inner_cv": "leave-one-recording-out over the outer-fold training recordings",
+  "locked_test": [
+    "trial_10",
+    "long_6",
+    "s2_run04"
+  ],
+  "locked_test_policy": "evaluate exactly once via scripts/90_final_test.py after Phase 9 review",
+  "notes": "trial_6a and trial_6b are distinct recordings of the same schedule run; separate groups.",
+  "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8",
+  "version": 1,
+  "views": {
+    "S1_to_S2": {
+      "test": [
+        "s2_run01",
+        "s2_run02",
+        "s2_run03"
+      ],
+      "train": [
+        "trial_1",
+        "trial_2",
+        "trial_3",
+        "trial_4",
+        "trial_5",
+        "trial_6a",
+        "trial_6b",
+        "trial_8",
+        "trial_9",
+        "long_2",
+        "long_3",
+        "long_4"
+      ],
+      "type": "transfer"
+    },
+    "S2_to_S1": {
+      "test": [
+        "trial_1",
+        "trial_2",
+        "trial_3",
+        "trial_4",
+        "trial_5",
+        "trial_6a",
+        "trial_6b",
+        "trial_8",
+        "trial_9",
+        "long_2",
+        "long_3",
+        "long_4"
+      ],
+      "train": [
+        "s2_run01",
+        "s2_run02",
+        "s2_run03"
+      ],
+      "type": "transfer"
+    },
+    "object_to_noobject": {
+      "test": [
+        "long_4",
+        "s2_run01",
+        "s2_run02",
+        "s2_run03"
+      ],
+      "train": [
+        "trial_1",
+        "trial_2",
+        "trial_3",
+        "trial_4",
+        "trial_5",
+        "trial_6a",
+        "trial_6b",
+        "trial_8",
+        "trial_9",
+        "long_2",
+        "long_3"
+      ],
+      "type": "transfer"
+    },
+    "pooled": {
+      "recordings": [
+        "trial_1",
+        "trial_2",
+        "trial_3",
+        "trial_4",
+        "trial_5",
+        "trial_6a",
+        "trial_6b",
+        "trial_8",
+        "trial_9",
+        "long_2",
+        "long_3",
+        "long_4",
+        "s2_run01",
+        "s2_run02",
+        "s2_run03"
+      ],
+      "type": "loro"
+    },
+    "within_A": {
+      "recordings": [
+        "trial_1",
+        "trial_2",
+        "trial_3",
+        "trial_4",
+        "trial_5",
+        "trial_6a",
+        "trial_6b",
+        "trial_8",
+        "trial_9"
+      ],
+      "type": "loro"
+    },
+    "within_BC": {
+      "note": "exploratory, n=3",
+      "recordings": [
+        "long_2",
+        "long_3",
+        "long_4"
+      ],
+      "type": "loro"
+    },
+    "within_CD": {
+      "note": "no-object recordings",
+      "recordings": [
+        "long_4",
+        "s2_run01",
+        "s2_run02",
+        "s2_run03"
+      ],
+      "type": "loro"
+    },
+    "within_D": {
+      "note": "low-n, 3 folds",
+      "recordings": [
+        "s2_run01",
+        "s2_run02",
+        "s2_run03"
+      ],
+      "type": "loro"
+    }
+  }
+}

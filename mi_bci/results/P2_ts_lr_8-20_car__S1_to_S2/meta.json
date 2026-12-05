@@ -1,0 +1,57 @@
+{
+  "exp_id": "P2_ts_lr_8-20_car__S1_to_S2",
+  "created": "2026-11-28 23:00:40",
+  "config": {
+    "id": "P2_ts_lr_8-20_car",
+    "win_s": 2.0,
+    "step_s": 0.25,
+    "tune_threshold": true,
+    "model": "ts_lr",
+    "params": {
+      "estimator": "scm",
+      "C": 0.01
+    },
+    "prep": {
+      "band": [
+        8,
+        20
+      ],
+      "reference": "car",
+      "channels": [
+        "FC4",
+        "FC3",
+        "CP3",
+        "FCz",
+        "C4",
+        "Cz",
+        "C3"
+      ]
+    },
+    "views": [
+      "within_A",
+      "within_BC",
+      "within_D",
+      "within_CD",
+      "pooled",
+      "S1_to_S2",
+      "S2_to_S1",
+      "object_to_noobject"
+    ],
+    "view": "S1_to_S2"
+  },
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "feb84625c003",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pyriemann": "0.12",
+    "mne": "1.13.2"
+  },
+  "seed": 42,
+  "runtime_s": 2.1175360679626465
+}

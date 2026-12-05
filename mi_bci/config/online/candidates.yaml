@@ -1,0 +1,83 @@
+# Phase 7 online candidates, shortlisted from Phase 5 (reports/offline_comparison.md).
+# Channels: all except C5. Training windows: sustained, baseline rest EXCLUDED (time confound).
+csp_8-20:
+  model: csp_slda
+  params: {n_components: 4}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  win_s: 2.0
+  step_s: 0.25
+ts_8-20:
+  model: ts_lr
+  params: {estimator: scm, C: 0.01}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  win_s: 2.0
+  step_s: 0.25
+csp_8-30:
+  model: csp_slda
+  params: {n_components: 4}
+  prep: {band: [8, 30], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  win_s: 2.0
+  step_s: 0.25
+csp_erd_8-20:
+  model: csp_erd_slda
+  params: {n_components: 2}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  win_s: 2.0
+  step_s: 0.25
+
+# ---- start-of-session calibration variants (bci/online/calibration.py; scripts/22_calibration_study.py)
+# First 20 s of each recording = still rest (all no-object schedules start with >= 20 s baseline).
+# bias: median logit of the calibration windows subtracted; align: per-recording re-centering
+# (W = M^-1/2 of the calibration windows' Riemannian mean covariance), model trained aligned.
+csp_erd_8-20_bias:
+  model: csp_erd_slda
+  params: {n_components: 2}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  calib: {mode: bias, end_s: 20.0}
+  win_s: 2.0
+  step_s: 0.25
+csp_erd_8-20_align:
+  model: csp_erd_slda
+  params: {n_components: 2}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  calib: {mode: align, end_s: 20.0}
+  win_s: 2.0
+  step_s: 0.25
+csp_erd_8-20_alignbias:
+  model: csp_erd_slda
+  params: {n_components: 2}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  calib: {mode: align_bias, end_s: 20.0}
+  win_s: 2.0
+  step_s: 0.25
+ts_8-20_bias:
+  model: ts_lr
+  params: {estimator: scm, C: 0.01}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  calib: {mode: bias, end_s: 20.0}
+  win_s: 2.0
+  step_s: 0.25
+ts_8-20_align:
+  model: ts_lr
+  params: {estimator: scm, C: 0.01}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  calib: {mode: align, end_s: 20.0}
+  win_s: 2.0
+  step_s: 0.25
+ts_8-20_alignbias:
+  model: ts_lr
+  params: {estimator: scm, C: 0.01}
+  prep: {band: [8, 20], channels: [FC4, FC3, CP3, FCz, C4, Cz, C3], reference: none}
+  label: {use_baseline: false}
+  calib: {mode: align_bias, end_s: 20.0}
+  win_s: 2.0
+  step_s: 0.25

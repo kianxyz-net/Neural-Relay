@@ -1,0 +1,136 @@
+{
+  "env": {
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.9",
+    "cpus": 10,
+    "platform": "macOS-15.6-arm64-arm-64bit"
+  },
+  "results": {
+    "csp_8-20": {
+      "fast": {
+        "n_outputs": 1084,
+        "replay_wall_s": 1.0379848340526223,
+        "recording_s": 275.88,
+        "speed_x": 265.7842301249016,
+        "infer_ms_mean": 0.1436392974273415,
+        "infer_ms_p95": 0.15403582947328687,
+        "infer_ms_max": 1.3657920062541962,
+        "predict_proba_ms": 0.08410424971953034
+      },
+      "front_end": {
+        "1": {
+          "chunk_rows": 1,
+          "us_per_chunk": 86.19395833617696,
+          "us_per_row": 86.19395833617696,
+          "cpu_frac_at_250Hz": 0.021548489584044244
+        },
+        "8": {
+          "chunk_rows": 8,
+          "us_per_chunk": 96.50829999397199,
+          "us_per_row": 12.063537499246499,
+          "cpu_frac_at_250Hz": 0.0030158843748116244
+        },
+        "64": {
+          "chunk_rows": 64,
+          "us_per_chunk": 156.33413220630652,
+          "us_per_row": 2.4440236001585918,
+          "cpu_frac_at_250Hz": 0.000611005900039648
+        }
+      },
+      "realtime": {
+        "seconds": 45.0,
+        "outputs": 154,
+        "cpu_pct_mean": 2.9795454545454545,
+        "cpu_pct_max": 3.5,
+        "rss_mb_mean": 242.6045138888889,
+        "rss_mb_max": 243.015625
+      },
+      "budget": {
+        "gridder_lookahead_s": 0.008,
+        "filter_group_delay_10Hz_s": 0.10346937543392684,
+        "filter_group_delay_20Hz_s": 0.07082508317626235,
+        "window_s": 2.0,
+        "window_centre_lag_s": 1.0,
+        "step_wait_mean_s": 0.125,
+        "step_wait_max_s": 0.25,
+        "ema_tau_s": 1.0,
+        "dwell_extra_s": 0.75,
+        "compute_s": 0.0001436392974273415,
+        "floor_typical_s": 2.9866130147313545
+      },
+      "decision": {
+        "type": "fsm",
+        "params": {
+          "alpha": 0.22119921692859512,
+          "on": 0.7,
+          "off": 0.4,
+          "dwell_n": 4,
+          "off_dwell_n": 2,
+          "min_on_s": 1.0,
+          "refractory_s": 0.0
+        }
+      }
+    },
+    "csp_8-30": {
+      "fast": {
+        "n_outputs": 1084,
+        "replay_wall_s": 1.0326423328369856,
+        "recording_s": 275.88,
+        "speed_x": 267.15929729713184,
+        "infer_ms_mean": 0.14068824741680078,
+        "infer_ms_p95": 0.15683749224990604,
+        "infer_ms_max": 0.2694581635296345,
+        "predict_proba_ms": 0.08474941598251462
+      },
+      "front_end": {
+        "1": {
+          "chunk_rows": 1,
+          "us_per_chunk": 85.7991125046586,
+          "us_per_row": 85.7991125046586,
+          "cpu_frac_at_250Hz": 0.02144977812616465
+        },
+        "8": {
+          "chunk_rows": 8,
+          "us_per_chunk": 93.75855550169945,
+          "us_per_row": 11.719819437712431,
+          "cpu_frac_at_250Hz": 0.002929954859428108
+        },
+        "64": {
+          "chunk_rows": 64,
+          "us_per_chunk": 157.86220667077535,
+          "us_per_row": 2.467912497619788,
+          "cpu_frac_at_250Hz": 0.000616978124404947
+        }
+      },
+      "realtime": {
+        "seconds": 45.0,
+        "outputs": 154,
+        "cpu_pct_mean": 3.0954545454545452,
+        "cpu_pct_max": 4.0,
+        "rss_mb_mean": 265.92743055555553,
+        "rss_mb_max": 265.953125
+      },
+      "budget": {
+        "gridder_lookahead_s": 0.008,
+        "filter_group_delay_10Hz_s": 0.08166185954587613,
+        "filter_group_delay_20Hz_s": 0.032444178526150065,
+        "window_s": 2.0,
+        "window_centre_lag_s": 1.0,
+        "step_wait_mean_s": 0.125,
+        "step_wait_max_s": 0.25,
+        "ema_tau_s": 1.0,
+        "dwell_extra_s": 0.0,
+        "compute_s": 0.00014068824741680078,
+        "floor_typical_s": 2.214802547793293
+      },
+      "decision": {
+        "type": "ema",
+        "params": {
+          "alpha": 0.22119921692859512,
+          "on": 0.7
+        }
+      }
+    }
+  }
+}

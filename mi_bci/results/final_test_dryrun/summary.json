@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "created": "2026-11-29 00:42:24",
+    "dry_run": true,
+    "test_main": [
+      "long_4",
+      "s2_run03"
+    ],
+    "test_A": [
+      "trial_9"
+    ],
+    "final_decoder_sha256": "4046ebaa95c8965faa8a392bb0373dbfe84e20df74a242379faae5c645c23f94",
+    "splits": {
+      "version": 1,
+      "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+    },
+    "code_hash": "137b11e72ef0",
+    "env": {
+      "python": "3.11.9",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.1",
+      "pyriemann": "0.12",
+      "mne": "1.13.2"
+    },
+    "code_snapshot_sha256": "a1f25f44a77b4c752f1a70fcadd1c31c6f940183da7e2b885ebf01288af0083e",
+    "model_csp_erd_8-20_sha256": "34039a27e919a2d934b434d64207a60ea03bcf0bd360eb30885930b18f1d9a59",
+    "model_csp_8-20_sha256": "e80f56a127ea20c99f88e21fdb372339cdc7c0416ab5ee93b9cf4c402f2ad8fd",
+    "model_csp_8-30_sha256": "05530735b93d4d5dc124f8afc8a3e883c65f0fc2cbb2aaebebb267dedbf86e9b",
+    "runtime_s": 65.18239521980286
+  },
+  "pooled_online": {
+    "csp_erd_8-20": {
+      "role": "primary",
+      "hit_rate": 0.75,
+      "hit_ci95": [
+        0.5312949900419365,
+        0.888139947210597
+      ],
+      "n_hits": 15,
+      "n_episodes": 20,
+      "fa_per_min": 1.1374407582938388,
+      "fa_ci95": [
+        0.3693239181312047,
+        2.654407297665821
+      ],
+      "n_fa": 5,
+      "rest_minutes": 4.395833333333333,
+      "latency_median_s": 4.695999999999998,
+      "null_hit_mean": 0.44239999999999996,
+      "null_hit_95": 0.7,
+      "p_hit": 0.026973026973026972,
+      "null_fa_mean": 2.571981042654029,
+      "null_fa_5": 1.3649289099526067,
+      "p_fa": 0.03896103896103896,
+      "p_joint": 0.026973026973026972
+    },
+    "csp_8-20": {
+      "role": "secondary",
+      "hit_rate": 0.75,
+      "hit_ci95": [
+        0.5312949900419365,
+        0.888139947210597
+      ],
+      "n_hits": 15,
+      "n_episodes": 20,
+      "fa_per_min": 1.1374407582938388,
+      "fa_ci95": [
+        0.3693239181312047,
+        2.654407297665821
+      ],
+      "n_fa": 5,
+      "rest_minutes": 4.395833333333333,
+      "latency_median_s": 3.8799999999999955,
+      "null_hit_mean": 0.44305,
+      "null_hit_95": 0.7,
+      "p_hit": 0.024975024975024976,
+      "null_fa_mean": 2.6104265402843603,
+      "null_fa_5": 1.3649289099526067,
+      "p_fa": 0.04395604395604396,
+      "p_joint": 0.022977022977022976
+    },
+    "csp_8-30": {
+      "role": "secondary",
+      "hit_rate": 0.7,
+      "hit_ci95": [
+        0.4810232237710206,
+        0.854524726031006
+      ],
+      "n_hits": 14,
+      "n_episodes": 20,
+      "fa_per_min": 1.1374407582938388,
+      "fa_ci95": [
+        0.3693239181312047,
+        2.654407297665821
+      ],
+      "n_fa": 5,
+      "rest_minutes": 4.395833333333333,
+      "latency_median_s": 3.8959999999999937,
+      "null_hit_mean": 0.43484999999999996,
+      "null_hit_95": 0.65,
+      "p_hit": 0.007992007992007992,
+      "null_fa_mean": 2.928454976303317,
+      "null_fa_5": 1.5924170616113744,
+      "p_fa": 0.013986013986013986,
+      "p_joint": 0.004995004995004995
+    }
+  }
+}

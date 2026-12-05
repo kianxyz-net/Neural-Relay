@@ -1,0 +1,93 @@
+{
+ "csp_erd_8-20": {
+  "role": "primary",
+  "hit_rate": 0.7,
+  "hit_ci95": [
+   0.4810232237710206,
+   0.854524726031006
+  ],
+  "n_hits": 14,
+  "n_episodes": 20,
+  "fa_per_min": 0.22878932316491896,
+  "fa_ci95": [
+   0.005792444152745062,
+   1.2747325203292044
+  ],
+  "n_fa": 1,
+  "rest_minutes": 4.370833333333334,
+  "latency_median_s": 3.8519999999999985,
+  "null_hit_mean": 0.35155,
+  "null_hit_95": 0.55,
+  "p_hit": 0.000999000999000999,
+  "null_fa_mean": 2.0140324118207817,
+  "null_fa_5": 1.1439466158245948,
+  "p_fa": 0.001998001998001998,
+  "p_joint": 0.000999000999000999
+ },
+ "csp_8-20": {
+  "role": "secondary",
+  "hit_rate": 0.7,
+  "hit_ci95": [
+   0.4810232237710206,
+   0.854524726031006
+  ],
+  "n_hits": 14,
+  "n_episodes": 20,
+  "fa_per_min": 0.6863679694947569,
+  "fa_ci95": [
+   0.14154557625828817,
+   2.0058584716283674
+  ],
+  "n_fa": 3,
+  "rest_minutes": 4.370833333333334,
+  "latency_median_s": 4.7479999999999905,
+  "null_hit_mean": 0.37335,
+  "null_hit_95": 0.6,
+  "p_hit": 0.01098901098901099,
+  "null_fa_mean": 2.1998093422306955,
+  "null_fa_5": 1.1439466158245948,
+  "p_fa": 0.016983016983016984,
+  "p_joint": 0.01098901098901099
+ },
+ "csp_8-30": {
+  "role": "secondary",
+  "hit_rate": 0.6,
+  "hit_ci95": [
+   0.3865779423152061,
+   0.7811960325858074
+  ],
+  "n_hits": 12,
+  "n_episodes": 20,
+  "fa_per_min": 1.3727359389895137,
+  "fa_ci95": [
+   0.5037698959368963,
+   2.9878682225018913
+  ],
+  "n_fa": 6,
+  "rest_minutes": 4.370833333333334,
+  "latency_median_s": 4.5120000000000005,
+  "null_hit_mean": 0.39115,
+  "null_hit_95": 0.55,
+  "p_hit": 0.04995004995004995,
+  "null_fa_mean": 2.6265014299332696,
+  "null_fa_5": 1.3727359389895137,
+  "p_fa": 0.060939060939060936,
+  "p_joint": 0.03496503496503497
+ }
+}
+  rec_id                 set        labels  window_auroc  trial_auroc  balanced_accuracy   fpr
+  long_6        csp_erd_8-20   no_baseline         0.761        0.880              0.672 0.522
+s2_run04        csp_erd_8-20   no_baseline         0.940        1.000              0.879 0.100
+  long_6        csp_erd_8-20 with_baseline         0.759        0.882              0.665 0.537
+s2_run04        csp_erd_8-20 with_baseline         0.910        0.982              0.848 0.162
+trial_10 csp_erd_8-20_blockA   no_baseline         0.504        0.550              0.550 0.339
+  long_6            csp_8-20   no_baseline         0.753        0.870              0.634 0.639
+s2_run04            csp_8-20   no_baseline         0.969        1.000              0.916 0.136
+  long_6            csp_8-20 with_baseline         0.749        0.873              0.623 0.659
+s2_run04            csp_8-20 with_baseline         0.952        1.000              0.891 0.186
+trial_10     csp_8-20_blockA   no_baseline         0.644        0.717              0.603 0.403
+  long_6            csp_8-30   no_baseline         0.740        0.830              0.671 0.540
+s2_run04            csp_8-30   no_baseline         0.961        1.000              0.910 0.120
+  long_6            csp_8-30 with_baseline         0.742        0.845              0.664 0.552
+s2_run04            csp_8-30 with_baseline         0.942        1.000              0.883 0.174
+trial_10     csp_8-30_blockA   no_baseline         0.691        0.750              0.684 0.290

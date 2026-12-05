@@ -1,0 +1,53 @@
+# PRE-REGISTERED final decoder + analysis plan. Written before ANY locked-test access.
+# v1 2026-11-29: primary csp_8-20.
+# v2 2026-11-29 (amendment after independent review, reports/review.md; still no locked-test access):
+#   primary switched to the ERD-only CSP decoder. Reason (review item M2): the top-weighted filter of the
+#   4-filter CSP was an MI>rest filter at FC4/C4 matching the EMG-like topography. Restricting to
+#   ERD filters costs little within session (DEV within_D 0.84 vs 0.84, within_CD 0.79 vs 0.83) but
+#   transfers far better (S1->S2 0.83 vs 0.67; object->no-object 0.80 vs 0.70; results/R_*),
+#   i.e. the MI>rest component is what fails to generalise. Rationale corrected per M3.
+version: 2
+review_resolved: true          # set by orchestrator after addressing BLOCKER/MAJOR items in reports/review.md
+
+primary:
+  candidate: csp_erd_8-20      # config/online/candidates.yaml; CSP keeping 2 ERD filters (MI power decrease) + sLDA
+  model_file: models/csp_erd_8-20.joblib   # frozen; sha256 recorded by scripts/90_final_test.py
+  train_recordings: [long_4, s2_run01, s2_run02, s2_run03]   # all DEV no-object recordings (C+D)
+  decision: from model sidecar (FSM chosen by LORO over the training recordings at 1.0 FA/min, adapt none)
+  dev_expectation: >
+    DEV nested online (within_CD / within_D): hit 0.60 / 0.80, FA/min 1.00 / 1.11, median latency
+    6.3 / 5.3 s. Offline DEV AUROC within_CD 0.79, within_D 0.84 (block-permutation p=0.001, 1000 perms).
+    Realistic expectation on the locked test: hit 0.5-0.8 at ~1 FA/min with wide CIs (20 episodes).
+secondary:   # sensitivity analyses, reported but not used for the recommendation
+  - {candidate: csp_8-20, model_file: models/csp_8-20.joblib, note: "all 4 CSP filters (includes MI>rest FC4 component)"}
+  - {candidate: csp_8-30, model_file: models/csp_8-30.joblib, note: "8-30 Hz; may include muscle activity"}
+
+locked_test:
+  deployment_like: [long_6, s2_run04]      # no-object recordings (blocks C, D)
+  block_A: [trial_10]                       # offline only, model = same candidate trained on ALL 15 DEV recordings;
+                                            # reported as a check, NOT as evidence of MI decoding
+  policy: "run exactly once via scripts/90_final_test.py --confirm FINAL; a lock file prevents re-runs; no model/parameter change afterwards; results reported whatever they are."
+
+analysis_plan:
+  offline:
+    windows: sustained (lag 0.5 s, mi_skip 1 s, rest_skip 2 s), 2 s / 0.248 s step, <=3 % gap samples
+    labels: use_baseline=false (as in training); a secondary table includes baseline rest
+    endpoints:
+      - "recording-level window AUROC; trial-level AUROC"
+      - "balanced accuracy, sensitivity, specificity, FPR at the training-derived threshold (inner LORO, Youden)"
+    uncertainty: per-recording values reported individually (n=2); trial-level AUROC with bootstrap 95% CI over trials
+  online:
+    pipeline: raw CSV rows -> real Decoder (gridder, causal filters, quality) -> frozen model -> frozen decision layer
+    scoring_span: t > 15 s from recording start (identical to DEV tuning; first 15 s = filter warm-up/calibration)
+    endpoints:
+      - "episode hit rate (hit = GRIP onset within [MI cue, rest cue + 2 s), half-open)"
+      - "false activations per minute of rest (FA = GRIP segment starting in rest outside grace, counted once)"
+      - "median cue-relative detection latency; deactivation latency"
+      - "continuous balanced accuracy; state flips per minute; % UNCERTAIN"
+    uncertainty: Wilson 95% CI for pooled hit rate; exact Poisson 95% CI for pooled FA/min
+    chance_reference: time-shift null (review item M1) - the decoder's own state sequence circularly shifted by
+                      random offsets >= 20 s (1000 shifts) against the true cue schedule; report observed vs null
+                      mean and 95th percentile for hit rate and FA/min. The same shift index set is
+                      pooled over test recordings; p_hit (null hit >= observed), p_fa (null FA/min <=
+                      observed) and p_joint (both at least as good) are reported (pooled = primary).
+  reporting: all endpoints for primary and secondary candidates; no endpoint is dropped

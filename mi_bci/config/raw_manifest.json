@@ -1,0 +1,107 @@
+{
+  "trial_1": {
+    "file": "trial_1.csv",
+    "sha256": "1b7790010f868b08350a1c3dcc0d08553aab12385ed68fc4bbcacfc26bc30f13",
+    "bytes": 4040327
+  },
+  "trial_2": {
+    "file": "trial_2.csv",
+    "sha256": "e5513f12abf57c63ec39c296136f2f6293b511c034fab8a623a30c7f5f688d05",
+    "bytes": 2733667
+  },
+  "trial_3": {
+    "file": "trial_3.csv",
+    "sha256": "a2e79bc9cbadeabba21c2b11d46a9d3481421782c5f3eebe94659375885d65b9",
+    "bytes": 2807378
+  },
+  "trial_4": {
+    "file": "trail_4.csv",
+    "sha256": "fb57c9558529483f4e19ca7fe419e604c3ddcbad36465d6fc72f994b17b1fedc",
+    "bytes": 2761119
+  },
+  "trial_5": {
+    "file": "trial_5.csv",
+    "sha256": "1ab3b9a3953c529525649c2136d3b2d05602643cbd968618e016cfd4fab7e841",
+    "bytes": 3071861
+  },
+  "trial_6a": {
+    "file": "trail_6.csv",
+    "sha256": "f4d2a797be54e4dde5ce88da669544bf961f9aaca865359c560a5946158ec07e",
+    "bytes": 2950127
+  },
+  "trial_6b": {
+    "file": "trial_6_2.csv",
+    "sha256": "937cda1140c3b8a38691d1ec7dc2480858036b50479849208c51afa5529d92d3",
+    "bytes": 2966432
+  },
+  "trial_8": {
+    "file": "trial_8_cube_flat.csv",
+    "sha256": "05a556f0b39b01950b6614d959a588220a99a43746b36cb4aebb3e6dffdf2342",
+    "bytes": 2606132
+  },
+  "trial_9": {
+    "file": "trial_9_cube_flat.csv",
+    "sha256": "559fbb9920196a9799a9f8d3f502203c77e24d68f2ec18c5bc383f3f23ff8d4d",
+    "bytes": 2774157
+  },
+  "trial_10": {
+    "file": "trial_10.csv",
+    "sha256": "4cfc33bda0873d32cda620ebf09728eacd617f329a5aebe8fb15edd4ba2f6240",
+    "bytes": 2688421
+  },
+  "long_2": {
+    "file": "trial_2_elongated_flat.csv",
+    "sha256": "113b8c8fea01a967de3d8c4d4ecc5305c76c64f404a67440a8fb4aa7373fc7bc",
+    "bytes": 5519324
+  },
+  "long_3": {
+    "file": "trial_3_elongated.csv",
+    "sha256": "69cd89b1b61d430d70121c8a35120cfcede25f2718c03dde6cd0c62ceba0c137",
+    "bytes": 5438871
+  },
+  "long_4": {
+    "file": "trial_4_elongated_nofilter_noobject_palmdown.csv",
+    "sha256": "5e05adab8c6a2c1fcc7c2eab096d6ed7a1eaca8440308b342c2c08153a6876d1",
+    "bytes": 5929915
+  },
+  "long_6": {
+    "file": "trial_6_elongated_nofilter_noobject_palmdown.csv",
+    "sha256": "6a953eaeda4fa4ae5b72f3a5285d0d3074d24358573eb731115461fc3f39c6d9",
+    "bytes": 5955246
+  },
+  "s2_run01": {
+    "file": "run01_sesh2_noobject.csv",
+    "sha256": "be48f2cbc776f31249b479f4a833bd188361d50b35feb1fb295661f9b933f498",
+    "bytes": 9206307
+  },
+  "s2_run02": {
+    "file": "run02_sesh2.csv",
+    "sha256": "4737eed34570da0ddffd77550ff856b73bf667c87567ee0a40c73997ea0596b0",
+    "bytes": 7079929
+  },
+  "s2_run03": {
+    "file": "run03_sesh2.csv",
+    "sha256": "7e6244bd81ad70c362d316072a493f559d2047380c06b33306612dbb6f788fc4",
+    "bytes": 6831663
+  },
+  "s2_run04": {
+    "file": "run04_sesh2.csv",
+    "sha256": "8e7064078b8804483568665382b2463736fb910a325d6ab7d0825adfe957b457",
+    "bytes": 6451613
+  },
+  "schedule_manual": {
+    "file": "EEG_manual_cue_schedule.xlsx",
+    "sha256": "c09e1d4d2119a0535adc58855752d232353983771b20b4275d61986429f058ac",
+    "bytes": 14859
+  },
+  "schedule_longer": {
+    "file": "EEG_longer_trial_schedule.xlsx",
+    "sha256": "143db9dd0d1a9e2ad3aa1fb68513d558e825a3f58014900b6c8480daa41a2369",
+    "bytes": 23299
+  },
+  "schedule_extended": {
+    "file": "EEG_extended_trial_set_3_revised.xlsx",
+    "sha256": "175fd4726571b3c52082c13e25e11d7679d55991106f1f6568028461178d5022",
+    "bytes": 20833
+  }
+}

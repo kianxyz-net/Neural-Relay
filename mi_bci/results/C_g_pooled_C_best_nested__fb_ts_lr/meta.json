@@ -1,0 +1,43 @@
+{
+  "exp_id": "C_g_pooled_C_best_nested__fb_ts_lr",
+  "created": "2026-11-28 22:45:31",
+  "config": {
+    "model": "fb_ts_lr",
+    "params": {},
+    "band": [
+      8.0,
+      30.0
+    ],
+    "win": 2.0,
+    "fb": true,
+    "channels": [
+      "FC4",
+      "FC3",
+      "CP3",
+      "FCz",
+      "C4",
+      "Cz",
+      "C5",
+      "C3"
+    ],
+    "ref": "none",
+    "view": "pooled",
+    "step": 0.5,
+    "calib_s": null
+  },
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "feb84625c003",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pyriemann": "0.12",
+    "mne": "1.13.2"
+  },
+  "seed": 42,
+  "runtime_s": 1586.6868259906769
+}

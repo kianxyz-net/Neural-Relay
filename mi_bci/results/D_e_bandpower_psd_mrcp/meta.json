@@ -1,0 +1,62 @@
+{
+  "exp_id": "D_e_bandpower_psd_mrcp",
+  "created": "2026-11-28 22:22:50",
+  "config": {
+    "fb3": [
+      [
+        8,
+        13
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        20,
+        30
+      ]
+    ],
+    "fb5": [
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        30,
+        40
+      ]
+    ],
+    "cal_span": [
+      5.0,
+      35.0
+    ],
+    "mrcp_prep": "PrepConfig(band=(0.3, 3.0), order=4, notch_hz=60.0, highpass_hz=None, causal=True, reference='none', channels=('FC4', 'FC3', 'CP3', 'FCz', 'C4', 'Cz', 'C5', 'C3'), bands=None)"
+  },
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "39060dadfa5a",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pyriemann": "0.12",
+    "mne": "1.13.2"
+  },
+  "seed": 42,
+  "runtime_s": 352.7638919353485
+}

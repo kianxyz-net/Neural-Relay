@@ -1,0 +1,11 @@
+trial,cue,rest_cue,hit,active_at_cue,latency,deact_latency,detect_time,deact_time
+1,15.5,19.5,False,False,,,,
+2,27.5,31.5,True,False,4.007999999999999,1.2479999999999976,31.508,32.748
+3,39.5,43.5,False,False,,,,
+4,50.5,54.5,False,False,,,,
+5,60.5,64.5,False,False,,,,
+6,71.5,75.5,True,False,1.4240000000000066,-0.5919999999999987,72.924,74.908
+7,82.5,86.5,False,False,,,,
+8,94.5,98.5,False,False,,,,
+9,103.5,107.5,False,False,,,,
+10,114.5,118.5,False,False,,,,

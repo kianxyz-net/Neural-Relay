@@ -1,0 +1,7 @@
+title: Smoke test of offline runner
+experiments:
+  - id: base_logvar
+    model: logvar_slda
+    win_s: 2.0
+    step_s: 0.25
+    views: [within_D, S1_to_S2]

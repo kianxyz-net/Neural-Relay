@@ -1,0 +1,624 @@
+title: "Phase 5 \u2014 common-protocol offline comparison (DEV only)"
+report: offline_comparison_auto
+description: "Common protocol for ALL models: channels = all except C5 (bad in 13/18\
+  \ recordings, config/channel_quality.yaml); primary band 8\u201320 Hz chosen a priori\
+  \ from EDA (consistent mu/low-beta ERD in block D, while \u226520 Hz shows MI-related\
+  \ broadband increases consistent with muscle tension); causal filtering; 2 s windows,\
+  \ 0.248 s step; lag 0.5 s, mi_skip 1 s, rest_skip 2 s; baseline rest included; \u2264\
+  3 % gap samples per window; grouped LORO / transfer views from DATA_SPLITS.json\
+  \ v1. Prefix P1 = primary; P2 = reference; P3 = band incl. 30\u201345 Hz EMG control;\
+  \ P4 = filter bank; P5 = window length; P6 = confound/channel/zero-phase ablations.\
+  \ ts_lr uses scm + eigenvalue floor 1e-3 with C=0.01, the value selected by inner\
+  \ LORO in every outer fold of subagent C's nested runs (dev-informed, fixed here\
+  \ for all views)."
+experiments:
+- id: P1_logvar_8-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: logvar_slda
+  params: {}
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: &id001
+    - FC4
+    - FC3
+    - CP3
+    - FCz
+    - C4
+    - Cz
+    - C3
+  views: &id002
+  - within_A
+  - within_BC
+  - within_D
+  - within_CD
+  - pooled
+  - S1_to_S2
+  - S2_to_S1
+  - object_to_noobject
+- id: P1_ts_lr_8-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P1_mdm_8-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: mdm
+  params:
+    estimator: scm
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P1_csp_8-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: &id003
+    n_components: 4
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P1_bp_8-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: bp_slda
+  params:
+    method: var
+    n_bands: 1
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P2_ts_lr_8-20_car
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: car
+    channels: *id001
+  views: *id002
+- id: P2_csp_8-20_car
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: car
+    channels: *id001
+  views: *id002
+- id: P2_ts_lr_8-20_lap_c3
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: lap_c3
+    channels: *id001
+  views: *id002
+- id: P2_csp_8-20_lap_c3
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: lap_c3
+    channels: *id001
+  views: *id002
+- id: P3_ts_lr_8-30
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 30
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_csp_8-30
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 30
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_ts_lr_8-13
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 13
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_csp_8-13
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 13
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_ts_lr_13-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 13
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_csp_13-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 13
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_ts_lr_30-45
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 30
+    - 45
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P3_csp_30-45
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 30
+    - 45
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P4_fbts_8-13_13-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: fb_ts_lr
+  params:
+    n_bands: 2
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+    bands:
+    - - 8
+      - 13
+    - - 13
+      - 20
+  views: *id002
+- id: P4_fbcsp_8-13_13-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: fbcsp_slda
+  params:
+    n_bands: 2
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+    bands:
+    - - 8
+      - 13
+    - - 13
+      - 20
+  views: *id002
+- id: P4_bp_8-13_13-20
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: bp_slda
+  params:
+    method: var
+    n_bands: 2
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+    bands:
+    - - 8
+      - 13
+    - - 13
+      - 20
+  views: *id002
+- id: P5_ts_lr_8-20_w1.0
+  win_s: 1.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P5_csp_8-20_w1.0
+  win_s: 1.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P5_ts_lr_8-20_w1.5
+  win_s: 1.5
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P5_csp_8-20_w1.5
+  win_s: 1.5
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P5_ts_lr_8-20_w3.0
+  win_s: 3.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P5_csp_8-20_w3.0
+  win_s: 3.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views: *id002
+- id: P5_ts_lr_8-20_w4.0
+  win_s: 4.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views:
+  - within_BC
+  - within_D
+  - within_CD
+  - S1_to_S2
+- id: P5_csp_8-20_w4.0
+  win_s: 4.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  views:
+  - within_BC
+  - within_D
+  - within_CD
+  - S1_to_S2
+- id: P6_ts_lr_nobaseline
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  label:
+    use_baseline: false
+  views: *id002
+- id: P6_ts_lr_miskip2
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  label:
+    mi_skip: 2.0
+    rest_skip: 3.0
+  views:
+  - within_BC
+  - within_D
+  - within_CD
+  - S1_to_S2
+  - S2_to_S1
+  note: 'block A excluded: 4 s MI minus 0.5 s lag minus 2 s skip leaves no 2 s sustained
+    window'
+- id: P6_ts_lr_all8ch
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+  views: *id002
+- id: P6_ts_lr_noC5noFC3
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels:
+    - FC4
+    - CP3
+    - FCz
+    - C4
+    - Cz
+    - C3
+  views: *id002
+- id: P6_ts_lr_zerophase
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: ts_lr
+  params:
+    estimator: scm
+    C: 0.01
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+    causal: false
+  views: *id002
+- id: P6_csp_nobaseline
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  label:
+    use_baseline: false
+  views: *id002
+- id: P6_csp_miskip2
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+  label:
+    mi_skip: 2.0
+    rest_skip: 3.0
+  views:
+  - within_BC
+  - within_D
+  - within_CD
+  - S1_to_S2
+  - S2_to_S1
+  note: 'block A excluded: 4 s MI minus 0.5 s lag minus 2 s skip leaves no 2 s sustained
+    window'
+- id: P6_csp_all8ch
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+  views: *id002
+- id: P6_csp_noC5noFC3
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels:
+    - FC4
+    - CP3
+    - FCz
+    - C4
+    - Cz
+    - C3
+  views: *id002
+- id: P6_csp_zerophase
+  win_s: 2.0
+  step_s: 0.25
+  tune_threshold: true
+  model: csp_slda
+  params: *id003
+  prep:
+    band:
+    - 8
+    - 20
+    reference: none
+    channels: *id001
+    causal: false
+  views: *id002

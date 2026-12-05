@@ -1,0 +1,40 @@
+{
+  "exp_id": "D_i_nested_object_to_noobject",
+  "created": "2026-11-28 22:26:57",
+  "config": {
+    "model": "rcsp_slda",
+    "grid": {
+      "n_components": [
+        2,
+        4,
+        6
+      ],
+      "tikhonov": [
+        0.0,
+        0.1,
+        0.5
+      ]
+    },
+    "prep": "PrepConfig(band=(8.0, 30.0), order=4, notch_hz=60.0, highpass_hz=0.5, causal=True, reference='none', channels=('FC4', 'CP3', 'FCz', 'C4', 'Cz', 'C3'), bands=None)",
+    "win": 2.0,
+    "step": 0.25,
+    "prep_choice": [
+      "ch -C5-FC3 ref none"
+    ]
+  },
+  "splits": {
+    "version": 1,
+    "sha256": "ab480085a314cafad104cc447cc8a079d3197292b9f080b876d16eb38945afa8"
+  },
+  "code_hash": "695ffe055436",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pyriemann": "0.12",
+    "mne": "1.13.2"
+  },
+  "seed": 42,
+  "runtime_s": 599.841454744339
+}

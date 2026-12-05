@@ -1,0 +1,44 @@
+# Dataset definition (orchestrator-owned). Raw files are NEVER modified.
+# Stats (duration, fs, gaps, glitches, checksums) are computed by scripts/00_inventory.py
+# into reports/inventory.md and config/raw_manifest.json.
+raw_dir: ../data
+fs: 250.0
+uv_per_code: 0.536441802978515625   # 2*4.5V/gain(1)/2^24, from PiEEG-changes.md
+mains_hz: 60.0
+channels: [FC4, FC3, CP3, FCz, C4, Cz, C5, C3]   # ch1..ch8 (index 0..7)
+reference: right mastoid (SRB1)
+bias: left mastoid
+labels: {rest: 0, mi: 1}   # positive class = imagined grip
+
+schedules:
+  manual:   {file: EEG_manual_cue_schedule.xlsx,          format: manual}
+  longer:   {file: EEG_longer_trial_schedule.xlsx,        format: longer}
+  extended: {file: EEG_extended_trial_set_3_revised.xlsx, format: extended}
+
+# block: A short / B long+object / C long no-object / D session 2
+# object: whether the hand was wrapped around an object (user-confirmed 2026-11-28)
+# acq_filter_flag: server --filter flag reportedly ON (data on disk is nevertheless raw)
+recordings:
+  trial_1:        {file: trial_1.csv,        block: A, session: 1, schedule: manual, run: 1,  object: true,  acq_filter_flag: true}
+  trial_2:        {file: trial_2.csv,        block: A, session: 1, schedule: manual, run: 2,  object: true,  acq_filter_flag: true}
+  trial_3:        {file: trial_3.csv,        block: A, session: 1, schedule: manual, run: 3,  object: true,  acq_filter_flag: true}
+  trial_4:        {file: trail_4.csv,        block: A, session: 1, schedule: manual, run: 4,  object: true,  acq_filter_flag: true}
+  trial_5:        {file: trial_5.csv,        block: A, session: 1, schedule: manual, run: 5,  object: true,  acq_filter_flag: true}
+  trial_6a:       {file: trail_6.csv,        block: A, session: 1, schedule: manual, run: 6,  object: true,  acq_filter_flag: true,
+                   note: "first of two recordings of trial 6 (15:31)"}
+  trial_6b:       {file: trial_6_2.csv,      block: A, session: 1, schedule: manual, run: 6,  object: true,  acq_filter_flag: true,
+                   note: "second recording of trial 6 (15:37), distinct non-overlapping recording"}
+  trial_8:        {file: trial_8_cube_flat.csv, block: A, session: 1, schedule: manual, run: 8, object: true, acq_filter_flag: true, note: cube object, hand flat}
+  trial_9:        {file: trial_9_cube_flat.csv, block: A, session: 1, schedule: manual, run: 9, object: true, acq_filter_flag: true, note: cube object, hand flat}
+  trial_10:       {file: trial_10.csv,       block: A, session: 1, schedule: manual, run: 10, object: true,  acq_filter_flag: true}
+  long_2:         {file: trial_2_elongated_flat.csv, block: B, session: 1, schedule: longer, run: 2, object: true, acq_filter_flag: true}
+  long_3:         {file: trial_3_elongated.csv,      block: B, session: 1, schedule: longer, run: 3, object: true, acq_filter_flag: true}
+  long_4:         {file: trial_4_elongated_nofilter_noobject_palmdown.csv, block: C, session: 1, schedule: longer, run: 4, object: false, acq_filter_flag: false}
+  long_6:         {file: trial_6_elongated_nofilter_noobject_palmdown.csv, block: C, session: 1, schedule: longer, run: 6, object: false, acq_filter_flag: false}
+  s2_run01:       {file: run01_sesh2_noobject.csv, block: D, session: 2, schedule: extended, run: 1, object: false, acq_filter_flag: false}
+  s2_run02:       {file: run02_sesh2.csv,          block: D, session: 2, schedule: extended, run: 2, object: false, acq_filter_flag: false}
+  s2_run03:       {file: run03_sesh2.csv,          block: D, session: 2, schedule: extended, run: 3, object: false, acq_filter_flag: false}
+  s2_run04:       {file: run04_sesh2.csv,          block: D, session: 2, schedule: extended, run: 4, object: false, acq_filter_flag: false}
+
+excluded:
+  - {file: /Users/amin/Downloads/pieeg_20261128_131152.csv, reason: "19 s setup test, offsets outside valid range"}
